@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeler | YBG13</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --card: #17171c;
+      --text: #ffffff;
+      --muted: #b3b3b3;
+      --accent: #4f46e5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+.card {
+  background: #17171c;
+  padding: 20px;
+  border-radius: 16px;
+  transition: transform .2s, box-shadow .2s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.4);
+}
+
+.card h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #b3b3b3;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 10px;
+  background: rgba(79,70,229,.15);
+  color: #4f46e5;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 64px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 64px;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+
+    p.subtitle {
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+  
+  }
+.project-card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+    .card {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 12px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(79,70,229,0.15);
+      color: var(--accent);
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 24px;
+      }
+
+      main {
+        padding: 48px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>YBG13</h2>
+    <nav>
+      <a href="index.html">Ana Sayfa</a>
+      <a href="projects.html">Projeler</a>
+      <a href="login.html">Giriş</a>
+      <a href="register.html">Kayıt Ol</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Projeler</h1>
+    <p class="subtitle">
+      Topluluk tarafından paylaşılan projeleri keşfet.
+    </p>
+
+    <div class="projects">
+
+      <div class="card">
+        <h3>YBG13 Web Platformu</h3>
+        <p>Proje paylaşımı için oluşturulmuş modern bir web platformu.</p>
+        <span class="tag">HTML • CSS • JS</span>
+      </div>
+
+      <div class="card">
+        <h3>Portfolyo Sitesi</h3>
+        <p>Kişisel projeleri sergilemek için sade bir portfolyo.</p>
+        <span class="tag">Frontend</span>
+      </div>
+
+      <div class="card">
+        <h3>Topluluk Projesi</h3>
+        <p>YBG13 üyeleri tarafından geliştirilen açık kaynak proje.</p>
+        <span class="tag">Open Source</span>
+      </div>
+
+  </div>
+
+  </main>
+
+  <footer>
+    © 2026 YBG13
+  </footer>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCOIuErSB-6ml-OGzQ2_cAqWHOMtE4niLo",
+    authDomain: "ybg13-a6ab3.firebaseapp.com",
+    projectId: "ybg13-a6ab3",
+    storageBucket: "ybg13-a6ab3.firebasestorage.app",
+    messagingSenderId: "623025176609",
+    appId: "1:623025176609:web:c8cdcdc680aff2ab142360"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const container = document.querySelector(".projects");
+  container.innerHTML = ""; // statik kartları temizle
+
+  const snapshot = await getDocs(collection(db, "projects"));
+
+  snapshot.forEach(doc => {
+    const p = doc.data();
+snapshot.forEach(doc => {
+  const p = doc.data();
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  if (p.featured) {
+    card.style.border = "2px solid #4f46e5";
+  }
+
+  card.innerHTML = `
+    <h3>${p.title}</h3>
+    <p>${p.desc}</p>
+    <span class="tag">${p.tag || ""}</span>
+  `;
+
+  card.onclick = () => {
+    location.href = `project.html?id=${doc.id}`;
+  };
+
+  container.appendChild(card);
+});
+
+    const card = document.createElement("a");
+    card.href = `project.html?id=${doc.id}`;
+    card.style.textDecoration = "none";
+    card.style.color = "inherit";
+
+    card.innerHTML = `
+      <div class="card">
+        ${p.imageURL ? `<img src="${p.imageURL}">` : ""}
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+        <span class="tag">${p.tag || ""}</span>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+</script>
+
+</body>
+</html>

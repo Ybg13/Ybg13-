@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YBG13 | Proje Platformu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --card: #17171c;
+      --text: #ffffff;
+      --muted: #b3b3b3;
+      --accent: #4f46e5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 64px;
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 80px 64px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    .hero button {
+      background-color: var(--accent);
+      border: none;
+      color: white;
+      padding: 14px 28px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hero button:hover {
+      opacity: 0.9;
+    }
+
+    section {
+      padding: 64px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section h3 {
+      font-size: 28px;
+      margin-bottom: 32px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--card);
+      padding: 24px;
+      border-radius: 12px;
+    }
+
+    .card h4 {
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 24px;
+      }
+
+      .hero {
+        padding: 64px 24px;
+      }
+
+      section {
+        padding: 48px 24px;
+      }
+
+      .hero h2 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>YBG13</h1>
+    <nav>
+  <a href="index.html">Ana Sayfa</a>
+  <a href="projects.html">Projeler</a>
+  <a href="login.html">Giriş</a>
+  <a href="register.html">Kayıt Ol</a>
+</nav>
+  </header>
+
+  <div class="hero">
+    <h2>Projelerini Paylaş, İlham Ver</h2>
+    <p>
+      YBG13, geliştiricilerin ve üreticilerin projelerini sergileyebileceği modern ve sade bir platformdur.
+    </p>
+    <a href="proje-ekle.html">
+  <button>Projeni Yayınla</button>
+</a>
+  </div>
+
+  <section>
+    <h3>Öne Çıkan Projeler</h3>
+    <div class="projects">
+      <div class="card">
+        <h4>YBG13 Web Platformu</h4>
+        <p>HTML, CSS ve JavaScript kullanılarak geliştirilmiş modern bir proje paylaşım sitesi.</p>
+      </div>
+      <div class="card">
+        <h4>Örnek Proje</h4>
+        <p>Bu alanda senin projelerin yer alacak.</p>
+      </div>
+      <div class="card">
+        <h4>Topluluk Projesi</h4>
+        <p>Kullanıcıların yayınladığı projeler burada gösterilecek.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 YBG13. Tüm hakları saklıdır.
+  </footer>
+
+</body>
+</html>
